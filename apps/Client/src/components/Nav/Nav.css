@@ -75,6 +75,10 @@
     border-radius: 5px;
 }
 
+.nav li a.nav-link-active {
+    text-shadow: 0 0 10px #fff, 0 0 18px #fff;
+}
+
 .nav-brand {
     padding: 10px 0px;
 }
