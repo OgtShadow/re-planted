@@ -144,7 +144,7 @@ function DeviceDetails() {
 
     return (
         <div className="device-details-container">
-            <button className="back-button" onClick={() => navigate("/devices")}>&larr; Back to List</button>
+            <button className="button-secondary back-button" onClick={() => navigate("/devices")}>&larr; Back to List</button>
             
             <div className="device-details-header">
                 <h1>{device.name}</h1>
@@ -152,42 +152,42 @@ function DeviceDetails() {
             </div>
 
             <div className="device-info-grid">
-                <div className="info-item">
+                <div className="device-info-item">
                     <h3>Typ:</h3>
                     <p className="value">{device.deviceKind || 'actuator'}</p>
                 </div>
                 {!isSensorDevice ? (
-                    <div className="info-item">
+                    <div className="device-info-item">
                         <h3>Parameter:</h3>
                         <p className="value">{device.targetParameter}</p>
                     </div>
                 ) : null}
-                <div className="info-item">
+                <div className="device-info-item">
                     <h3>Czujniki:</h3>
                     <p className="value">{Array.isArray(device.sensorFields) && device.sensorFields.length > 0 ? device.sensorFields.join(', ') : 'brak'}</p>
                 </div>
-                <div className="info-item">
+                <div className="device-info-item">
                     <h3>Telemetry ID:</h3>
                     <p className="value">{device.externalDeviceId || 'brak'}</p>
                 </div>
                 {!isSensorDevice ? (
-                    <div className="info-item">
+                    <div className="device-info-item">
                         <h3>Effect Strength:</h3>
                         <p className="value">{device.effectStrength}</p>
                     </div>
                 ) : null}
             </div>
 
-            <div className="info-item">
+            <div className="device-info-item">
                 <h3>Przypisane rośliny</h3>
                 {Array.isArray(device.plants) && device.plants.length > 0 ? (
                     <ul className="relation-list">
                         {device.plants.map((plant) => (
                             <li key={plant.id}>
-                                <button type="button" className="link-like" onClick={() => navigate(`/plant/${plant.id}`)}>
+                                <button type="button" className="button-secondary link-like" onClick={() => navigate(`/plant/${plant.id}`)}>
                                     {plant.name}
                                 </button>
-                                <button type="button" onClick={() => handleUnassignPlant(plant.id)}>Odepnij</button>
+                                <button type="button" className="button-secondary" onClick={() => handleUnassignPlant(plant.id)}>Odepnij</button>
                             </li>
                         ))}
                     </ul>
@@ -202,12 +202,12 @@ function DeviceDetails() {
                             <option key={plant.id} value={plant.id}>{plant.name} ({plant.species})</option>
                         ))}
                     </select>
-                    <button type="button" onClick={handleAssignPlant}>Przypisz</button>
+                    <button type="button" className="button-primary" onClick={handleAssignPlant}>Przypisz</button>
                 </div>
                 {assignMessage ? <p>{assignMessage}</p> : null}
             </div>
             {!isSensorDevice ? (
-                <section className="info-item" aria-labelledby="manual-control-title">
+                <section className="device-info-item manual-control" aria-labelledby="manual-control-title">
                     <div>
                         <h3>Sterowanie ręczne</h3>
                     </div>
@@ -220,15 +220,15 @@ function DeviceDetails() {
                         <option value={30}>30 sekund</option>
                     </select>
                     <div className="manual-control-actions">
-                        <button type="button" onClick={handleManualPump} disabled={!device.isEnabled || isCommandPending}>Uruchom</button>
-                        <button type="button" className="emergency-stop" onClick={handleEmergencyStop} disabled={isCommandPending}>STOP</button>
+                        <button type="button" className="button-primary" onClick={handleManualPump} disabled={!device.isEnabled || isCommandPending}>Uruchom</button>
+                        <button type="button" className="button-secondary emergency-stop" onClick={handleEmergencyStop} disabled={isCommandPending}>STOP</button>
                     </div>
                     {manualStatus ? <p className="manual-status" role="status">{manualStatus}</p> : null}
                     {!device.isEnabled ? <p className="manual-safety-note">Sterowanie zablokowane, ponieważ urządzenie jest wyłączone.</p> : null}
                 </section>
             ) : null}
-            <div className="edit-device-container">
-            <button className="edit-device-button" onClick={() => setIsEditing(true)}>Edit Device</button>
+            <div className="device-edit-actions">
+            <button className="button-primary edit-device-button" onClick={() => setIsEditing(true)}>Edit Device</button>
             </div>
 
             {isEditing && <DeviceEditWindow device={device} onClose={handleEditClose} />}

@@ -1,4 +1,4 @@
-@import './colors.css';
+
 
 body {
   margin: 0;
@@ -16,22 +16,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-a {
-  color: var(--accent-color-dark);
-}
-a:hover {
-  color: var(--accent-color-light);
-}
 
-h1 {
-  font-size: 3.2em;
-  color: var(--text-color);
-}
 
-h2 {
-  font-size: 1.5em;
-  color: var(--text-color);
-}
 
 button,input,textarea,a {
   outline: none;
@@ -48,9 +34,6 @@ button,a {
   border: none;
   cursor: pointer;
   transition: background-color 0.05s;
-}
-button:hover,a:hover {
-  background-color: var(--dark-background-color);
 }
 
 button.delete {

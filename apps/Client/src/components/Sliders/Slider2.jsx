@@ -17,10 +17,13 @@ function Slider2({ text, value, onChange, min, max }) {
     <Box sx={{ width: '100%' }}>
       <p>{text}</p>
       <Slider
+          sx={{
+            color: 'var(--dark-color)',
+          }}
           getAriaLabel={() => text}
           value={value || [0, 100]}
           onChange={handleChange}
-          valueLabelDisplay="auto"
+          valueLabelDisplay="on"
           getAriaValueText={valuetext}
           min={min || 0}
           max={max || 100}

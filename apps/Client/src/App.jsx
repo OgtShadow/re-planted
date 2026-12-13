@@ -6,7 +6,8 @@ import './App.css'
 import connectionManager, { clearActiveUserId, clearAuthToken, getActiveUserId, getAuthToken, userByIdEndpoint } from './connectionManager'
 import PlantList from './components/PlantList/PlantList'
 import PlantDetails from './components/PlantDetails/PlantDetails'
-import Header from './components/Header/Header'
+import PlantEditWindow from './components/PlantEditWindow/PlantEditWindow'
+import Nav from './components/Nav/Nav'
 import PlantAdd from './components/PlantAdd/PlantAdd'
 import Login from './components/login/Login'
 import DeviceAdd from './components/DeviceAdd/DeviceAdd'
@@ -16,17 +17,12 @@ import Contact from './components/InfoPages/Contact/Contact'
 import NotFoundPage from './components/InfoPages/NotFoundPage/NotFoundPage'
 import { AlertHistory, AlertCenter } from './components/Alerts/AlertCenter'
 import { AlertProvider } from './components/Alerts/AlertProvider'
+import UserSettings from './components/UserSettings/UserSettings'
+import ThemeToggle from './components/ThemeToggle/ThemeToggle'
 
 function App() {
-  const [test, setTest] = useState('')
   const [activeUser, setActiveUser] = useState(null)
   const [isSessionChecked, setIsSessionChecked] = useState(false)
-
-  useEffect(() => {
-    connectionManager.getText('/communication-test')
-      .then(data => setTest(data))
-      .catch(error => console.error('Failed to fetch:', error))
-  }, [])
 
   useEffect(() => {
     const restoreSession = async () => {
@@ -75,8 +71,16 @@ function App() {
   return (
     <BrowserRouter>
         <AlertProvider userId={activeUser.id}>
-        <Header test={test} activeUser={activeUser} onLogout={handleLogout} alertCenter={<AlertCenter />} />
-        <Routes>
+        <div className="app-layout">
+          <Nav />
+          <div className="app-toolbar">
+            <ThemeToggle />
+            <AlertCenter />
+            <UserSettings activeUser={activeUser} onLogout={handleLogout} />
+          </div>
+          <div className="app-content">
+            <div className="app-route-content">
+              <Routes>
           <Route path="/" element={
               <>
                 <PlantList />
@@ -91,6 +95,10 @@ function App() {
 
           <Route path="/plant/:id" element={
             <PlantDetails/> 
+          } />
+
+          <Route path="/plant/:id/edit" element={
+            <PlantEditWindow/>
           } />
 
             <Route path="/device/:id" element={
@@ -122,7 +130,10 @@ function App() {
            <Route path="*" element={
             <NotFoundPage/>
           } />
-        </Routes>
+              </Routes>
+            </div>
+          </div>
+        </div>
         </AlertProvider>
       
     </BrowserRouter>

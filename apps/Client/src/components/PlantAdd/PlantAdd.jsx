@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import connectionManager, { userPlantsEndpoint } from "../../connectionManager";
 import "./PlantAdd.css";
 import defaultPlantImage from '../../resources/plant.jpg';
 
 function PlantAdd() {
+  const navigate = useNavigate();
   const [name, setName] = useState("");
   const [species, setSpecies] = useState("");
   const [imageUrl, setImageUrl] = useState("");
@@ -39,28 +41,17 @@ function PlantAdd() {
   };
 
   return ( 
-<div className="plant-details-container">
+<div className="plant-add-container">
+  <button
+    type="button"
+    className="button-secondary back-button"
+    onClick={() => navigate("/")}
+  >
+    &larr; Back to List
+  </button>
   <h1> Create Plant</h1>
-  <div className="plant-info-grid">
-    <div className="plant-info-section">
-    <div className="info-item">
-      <input
-        type="text"
-        placeholder="Nazwa rośliny"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-      />
-    </div>
-    <div className="info-item">
-      <input
-        type="text"
-        placeholder="Gatunek rośliny"
-        value={species}
-        onChange={(e) => setSpecies(e.target.value)}
-      />
-    </div>
-    </div>
-    <div className="info-item">
+  <div className="plant-add-info-grid">
+    <div className="plant-add-info-item info-item">
       <label htmlFor="plant-image">Zdjęcie rośliny</label>
       <input
         id="plant-image"
@@ -72,13 +63,31 @@ function PlantAdd() {
         <img src={imageUrl || defaultPlantImage} alt="Podgląd rośliny" />
       </div>
     </div>
+    <div className="plant-add-info-section">
+    <div className="plant-add-info-item info-item">
+      <input
+        type="text"
+        placeholder="Nazwa rośliny"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+    </div>
+    <div className="plant-add-info-item info-item">
+      <input
+        type="text"
+        placeholder="Gatunek rośliny"
+        value={species}
+        onChange={(e) => setSpecies(e.target.value)}
+      />
+    </div>
+    <div className="add-actions">
+      <button className="add-button" onClick={handleCreatePlant}>
+        Dodaj roślinę
+      </button>
+    </div>
+    <p>{response}</p>
+    </div>
   </div>
-  <div className="add-actions">
-    <button className="add-plant-button" onClick={handleCreatePlant}>
-      Dodaj roślinę
-    </button>
-  </div>
-  <p>{response}</p>
 </div>      
   );
 }

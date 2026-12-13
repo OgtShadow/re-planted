@@ -1,0 +1,16 @@
+meta {
+  name: test
+  type: http
+  seq: 1
+}
+
+get {
+  url: http://localhost:{{client_server}}/api/client-server/controllers/telemetry/current
+  body: none
+  auth: inherit
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

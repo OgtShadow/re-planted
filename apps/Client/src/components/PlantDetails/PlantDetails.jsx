@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import connectionManager, { API_BASE_URL, getSignalRAccessToken, userPlantsEndpoint, userTelemetryRefreshEndpoint } from '../../connectionManager';
 import { HubConnectionBuilder } from '@microsoft/signalr';
 import StatusDot from '../StatusDot/StatusDot';
-import PlantEditWindow from '../PlantEditWindow/PlantEditWindow';
 import './PlantDetails.css';
 import defaultPlantImage from '../../resources/plant.jpg';
 
@@ -12,7 +11,6 @@ function PlantDetails() {
     const navigate = useNavigate();
     const [plant, setPlant] = useState(null);
     const [liveSnapshots, setLiveSnapshots] = useState([]);
-    const [isEditing, setIsEditing] = useState(false);
     const [loading, setLoading] = useState(true);
     const plantImage = plant?.imageUrl || defaultPlantImage;
 
@@ -30,23 +28,6 @@ function PlantDetails() {
 
         fetchPlant();
     }, [id]);
-
-    const handleEditClose = (response) => {
-        setIsEditing(false);
-        if (response) {
-            try {
-                 const parsed = JSON.parse(response);
-                 const responseText = parsed.Response || parsed.response;
-                 if (parsed && typeof parsed === 'object' && responseText && responseText.includes("Usunięto")) {
-                     navigate("/");
-                     return;
-                 }
-            } catch (error) { 
-                console.error("Failed to parse response:", error);
-            }
-            connectionManager.get(userPlantsEndpoint(`/${id}`)).then(setPlant);
-        }
-    };
 
     useEffect(() => {
         const connection = new HubConnectionBuilder()
@@ -97,52 +78,29 @@ function PlantDetails() {
 
     return (
         <div className="plant-details-container">
-            <button className="back-button" onClick={() => navigate("/") }>&larr; Back to List</button>
-
             <div className="plant-img">
                 <img src={plantImage} alt={plant.name} />
             </div>
+             <button className="button-secondary back-button" onClick={() => navigate("/") }>&larr; Back to List</button>
             <div className="plant-details-header">
                 <h1>{plant.name}</h1>
             </div>
             <div className="plant-info-grid">
-                <div className="info-item">
+                <div className="plant-info-item">
                     <h3 className="label">Planted Date:</h3>
                     <p className="value">{new Date(plant.plantedDate).toLocaleDateString()}</p>
                 </div>
-                <div className="info-item">
+                <div className="plant-info-item">
                     <h3 className="label">Last Watered:</h3>
                     <p className="value">{new Date(plant.lastWatered).toLocaleDateString()} {new Date(plant.lastWatered).toLocaleTimeString()}</p>
                 </div>
-                 <div className="info-item">
+                 <div className="plant-info-item">
                     <h3 className="label">Health Status:</h3>
                     <p className="value">{plant.healthStatus}</p>
                 </div>
             </div>
-            <div className="info-item">
-                    <h3 className="label">Species:</h3>
-                    <p className="value">{plant.species}</p>
-            </div>
 
-                <div className="info-item">
-                <h3>Przypisane sensory:</h3>
-                {sensorDevices.length > 0 ? (
-                    <ul className="relation-list">
-                        {sensorDevices
-                            .map((device) => (
-                                <li key={device.id}>
-                                    <button type="button" className="link-like" onClick={() => navigate(`/device/${device.id}`)}>
-                                        {device.name}
-                                    </button>
-                                    <span>{device.externalDeviceId || 'brak telemetry id'}</span>
-                                </li>
-                            ))}
-                    </ul>
-                ) : (
-                    <p>Brak przypisanych sensorów.</p>
-                )}
-                </div>
-                <div className="info-item">
+            <div className="plant-info-item">
                 <h3>Dane live dla tej rośliny:</h3>
                 {plantLiveSnapshots.length > 0 ? (
                     <div className="plant-live-grid">
@@ -161,7 +119,32 @@ function PlantDetails() {
                     <p>Brak bieżących odczytów dla przypisanych sensorów.</p>
                 )}
                 </div>
-                <div className="info-item">
+
+            <div className="plant-info-item">
+                    <h3 className="label">Species:</h3>
+                    <p className="value">{plant.species}</p>
+            </div>
+                <div className="plant-relations-grid">
+                <div className="plant-info-item">
+                <h3>Przypisane sensory:</h3>
+                {sensorDevices.length > 0 ? (
+                    <ul className="relation-list">
+                        {sensorDevices
+                            .map((device) => (
+                                <li key={device.id}>
+                                    <button type="button" className="button-secondary link-like" onClick={() => navigate(`/device/${device.id}`)}>
+                                        {device.name}
+                                    </button>
+                                    <span>{device.externalDeviceId || 'brak telemetry id'}</span>
+                                </li>
+                            ))}
+                    </ul>
+                ) : (
+                    <p>Brak przypisanych sensorów.</p>
+                )}
+                </div>
+                
+                <div className="plant-info-item">
                 <h3>Przypisane actuatory:</h3>
                 {(plant.devices || []).filter((device) => (device.deviceKind || '').toLowerCase() !== 'sensor').length > 0 ? (
                     <ul className="relation-list">
@@ -169,7 +152,7 @@ function PlantDetails() {
                             .filter((device) => (device.deviceKind || '').toLowerCase() !== 'sensor')
                             .map((device) => (
                                 <li key={device.id}>
-                                    <button type="button" onClick={() => navigate(`/device/${device.id}`)}>
+                                    <button type="button" className="button-secondary" onClick={() => navigate(`/device/${device.id}`)}>
                                         {device.name}
                                     </button>
                                     <span>{device.targetParameter || 'brak celu'}</span>
@@ -180,11 +163,13 @@ function PlantDetails() {
                     <p>Brak przypisanych actuatorów.</p>
                 )}
                 </div>
+                </div>
+
+                
             
-
-            <button className="edit-button" onClick={() => setIsEditing(true)}>Edit Plant</button>
-
-            {isEditing && <PlantEditWindow plant={plant} onClose={handleEditClose} />}
+                <div className="plant-info-item">
+                    <button className="button-secondary edit-plant-button" onClick={() => navigate(`/plant/${id}/edit`)}>Edit Plant</button>
+                </div>
         </div>
     );
 }
