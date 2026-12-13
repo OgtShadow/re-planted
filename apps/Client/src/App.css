@@ -100,14 +100,26 @@ a:hover {
 }
 
 @media (max-width: 720px) {
-	.app-content {
-		height: calc(100vh - 32px);
-		margin: 16px;
-		padding: 16px;
+	.app-layout {
+		display: flex;
+		flex-direction: column;
+		height: 100vh;
+		height: 100dvh;
+		overflow: hidden;
 	}
 
 	.app-toolbar {
-		top: 8px;
-		right: 16px;
+		position: static;
+		flex: 0 0 auto;
+		height: auto;
+		padding: 8px 16px 0;
+	}
+
+	.app-content {
+		flex: 1 1 auto;
+		height: auto;
+		min-height: 0;
+		margin: 16px;
+		padding: 16px;
 	}
 }
