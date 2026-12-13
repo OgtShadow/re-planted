@@ -8,15 +8,16 @@
     "start": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "playwright test",
     "preview": "vite preview",
     ".": "npm-run-all --parallel dev:frontend dev:backend",
     "dev:backend": "cd ../Server && dotnet watch run",
     "dev:frontend": "vite"
   },
   "dependencies": {
-    "@microsoft/signalr": "^10.0.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@microsoft/signalr": "^10.0.0",
     "@mui/material": "^7.3.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@playwright/test": "^1.65.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react-swc": "^4.2.2",
